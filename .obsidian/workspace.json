@@ -63,7 +63,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Fable Analysis Of My Journal.md",
+                "file": "journals/2026-11-28.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -78,7 +78,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Fable Analysis Of My Journal"
+              "title": "2026-11-28"
             }
           }
         ],
@@ -157,7 +157,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Fable Analysis Of My Journal.md",
+                "file": "journals/2026-11-28.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -263,6 +263,7 @@
   "active": "8591efb5967ad906",
   "lastOpenFiles": [
     "Fable Analysis Of My Journal.md",
+    "journals/2026-11-28.md",
     "journals/2026-11-26.md",
     "Claude outputs/zion-psychoanalysis-handoff.md",
     "Claude outputs",
@@ -291,7 +292,6 @@
     "Pasted image 20261117030657.png",
     "Robotics.md",
     "journals/2026-11-10.md",
-    "Untitled 2.md",
     "Untitled.base",
     "logseq/config.edn",
     "Pasted image 20260825190609.png",
