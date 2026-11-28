@@ -80,9 +80,57 @@
               "icon": "lucide-file",
               "title": "2026-11-28"
             }
+          },
+          {
+            "id": "95d4f789be6ed5c8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "reading/Superforecasting.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "Superforecasting"
+            }
+          },
+          {
+            "id": "5c67c6340390cf7c",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "reflections/Personal Journal.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "Personal Journal"
+            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -157,7 +205,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "journals/2026-11-28.md",
+                "file": "reflections/Personal Journal.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -260,17 +308,20 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "8591efb5967ad906",
+  "active": "5c67c6340390cf7c",
   "lastOpenFiles": [
-    "Fable Analysis Of My Journal.md",
+    "reading/Superforecasting.md",
+    "Untitled 3.md",
+    "Plan.md",
     "journals/2026-11-28.md",
+    "reflections/Personal Journal.md",
+    "Fable Analysis Of My Journal.md",
     "journals/2026-11-26.md",
     "Claude outputs/zion-psychoanalysis-handoff.md",
     "Claude outputs",
     "journals/2026-11-25.md",
     "journals/2026-11-24.md",
     "journals/2026-11-16.md",
-    "reflections/Personal Journal.md",
     "journals/2026-11-23.md",
     "journals/2021_11_23.md",
     "journals/Pasted image 20261123125618.png",
@@ -287,11 +338,8 @@
     "JL.md",
     "journals/2026-11-21.md",
     "journals/2026-11-19.md",
-    "The Commanding Heights.md",
     "Pasted image 20261117030841.png",
     "Pasted image 20261117030657.png",
-    "Robotics.md",
-    "journals/2026-11-10.md",
     "Untitled.base",
     "logseq/config.edn",
     "Pasted image 20260825190609.png",

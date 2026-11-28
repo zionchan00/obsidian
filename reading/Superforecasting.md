@@ -23,6 +23,6 @@
 			- make your views not a big part of your identity so it's easier to switch up
 			- look for superquestioners, who may not be superforecasters, but what will be helpful for creating forecasts
 			- invert the question
-				- to fight back against the bias that we're too strongly rooted in our current POV. This technique improves acciuracy as much as talkign to someoen else w a diff pOV, bc you're basically emulating their mind. If we also allow several weeks to pass before we make another forecast, it leadstoa asimilar boost.  E.g Iraq WMD committee never seriously considered that they were wrong. T
-				- 'Will the south african gov grant dalai lama visa in 6 months' also try 'will they deny him his visa'
+				- to fight back against the bias that we're too strongly rooted in our current POV. This technique improves acciuracy as much as talkign to someoen else w a diff pOV, bc you're basically emulating their mind. If we also allow several weeks to pass before we make another forecast, it leadstoa asimilar boost.  E.g Iraq WMD committee never seriously considered that they were wrong. 
+				- 'Will the south african gov grant dalai lama visa in 6 months' also try 'will they deny him his visa' as a framing question
 			- 
