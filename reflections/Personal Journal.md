@@ -4,6 +4,33 @@
 	- How much do I like analyzing people and reading people all the time and assessing their talent and gifts?
 	- How much time do I like spending reading abstract theory? How much of it can I consume without my head feeling like it'll explode? I know my bound for execution work from OSG in the past, but TBD what it is for now
 	- What topics am I most excited about?
+- What are the times in my life where I've made the greatest mistakes?
+- What are times in my life where I've felt the most in flow?
+	- Sidewalk Labs summer of 2020 - because a) I knew I was working at a company who's mission I could completely endorse as a universal good (vs something like enterprise AI deployments, where I feel there are undertones of "we're just here to make money", there's no "nobility" or "grand story" to it other than that. Of course, I did join an enterprise AI application company, Endex, back in the fall of 2024. I justified it then it terms of "the people here are insanely good, this is my chance to finally make it and work with some famous silicon valley people at a sexy hot startup (thiel fellow, Neo accelerator, Prod incubator)".
+- How my personality works
+	- I'm a people person. Yes I've loved abstract ideas a lot, but I can get lost in them without the help of writing and deep thinking time. But people 'hijack' my attention. 
+		- This is 
+- What's my track record?
+	- Lux equity
+	- Sidewalk Labs
+	- Lux Capital (vc)
+	- OSG (fall 2022 - September 2024)
+		- tutor
+		- lead mentor
+		- biz manager
+	- Endex: September 2024 - March - 2025
+		- During the Endex interview process before the work trial, my job was to come up with product ideas and help create this diagram on figma mapping out what steps a real human analyst would take to complete a given task, so that we could pass that diagram off to an engineer to setup agents to follow that process. i would basically slack off on it all day, until right before 1-4 AM EST (which was when we called), I'd be like, uh FUCK I gotta lock in. The CEO, Tarun, was hella slow during this time in setting a date for me to fly in - I think in part because he was actually mid on me as a candidate, but he probably didn't know it, and it was my persistence that made him relent. And once I got there, everyone liked me so much that he felt he had no choice but to hire me, even though my work trial performance was likely meh (prompt engineering a json schema to generate Hebbia's matrix product - i didn't have a complete product, making slides - i hate doing that, uh what else did i do, i think that's it lol. i basically got that job as a personality hire)
+- My current personality strengths
+	- My verbal intelligence has been historically quite high (I think up until summer 2026). By this, I mean a) I can keep track of ideas from someone 
+	- My ability to read people and archetype them into personality sets with strengths and weaknesses is strong
+	- People feel I'm very trust worthy, and open up about their personal lives to me easily
+- My current personality weaknesses
+- What are my values?
+- What assets do I have?
+- Based on the above, what do I think my path forward is for the next 4 months? 
+- What about the next year?
+- What about the next 3-5 years?
+- What about the next decade?
 - Perhaps the most important thing for my personality right now is the realization that much of my life is controlled by fear. This is the same for everyone really, everyone has a core fear driving their actions. And I'm curious that if the fear is gone, what my personality would be? The fear specifically is that "I may not matter to the world UNLESS I do something that's valuable. Something moral, something new, something special, something other people care about. Something easily understandable as useful. Something which is interesting." Or is it "I can't get more than I deserve". This came from my mother reperatedly telling me that I wasn't worth anything because I was bad at school and hence a bad child + I was an active drag on her just by existing, because then I prevented her from leaving my father. Everyone has a sob sotry like this on teh inside likely that the ytel themselves.
 	- I only like multiplayer activities, because being with others "pulls" my attention actively towards work
 		- I love fast feedback, multiplayer games - e.g I could play pickleball genuienly for 4-5 hours a day, I also enjoy racing cars bc it's really clear who's ahead and who isn't and I love the feeling that the game is 'calling' to you to respond, and you tunnel vision into the person ahead of you and need to catch up.
