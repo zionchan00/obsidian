@@ -39,7 +39,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journals/2026-11-26.md",
+                "file": "journals/2026-11-13.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -54,7 +54,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-11-26"
+              "title": "2026-11-13"
             }
           },
           {
@@ -111,6 +111,30 @@
             "state": {
               "type": "markdown",
               "state": {
+                "file": "journals/2026-11-29.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "2026-11-29"
+            }
+          },
+          {
+            "id": "a72748a23ef5d2fd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
                 "file": "reflections/Personal Journal.md",
                 "mode": "source",
                 "source": false,
@@ -130,7 +154,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -205,7 +229,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "reflections/Personal Journal.md",
+                "file": "journals/2026-11-13.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -308,36 +332,36 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5c67c6340390cf7c",
+  "active": "f1011d188784a988",
   "lastOpenFiles": [
+    "journals/2026-11-15.md",
+    "journals/2026-11-13.md",
+    "journals/2026-11-16.md",
+    "journals/2026-11-19.md",
+    "journals/2026-11-21.md",
+    "journals/2026-11-22.md",
+    "journals/2026-11-23.md",
+    "journals/2026-11-24.md",
+    "journals/2026-11-25.md",
+    "journals/2026-11-26.md",
+    "journals/2026-11-28.md",
+    "journals/2026-11-29.md",
+    "journals/2021_11_09.md",
+    "reflections/Personal Journal.md",
+    "journals/2026_09_26.md",
+    "journals/2026_09_24.md",
     "reading/Superforecasting.md",
     "Untitled 3.md",
     "Plan.md",
-    "journals/2026-11-28.md",
-    "reflections/Personal Journal.md",
     "Fable Analysis Of My Journal.md",
-    "journals/2026-11-26.md",
     "Claude outputs/zion-psychoanalysis-handoff.md",
     "Claude outputs",
-    "journals/2026-11-25.md",
-    "journals/2026-11-24.md",
-    "journals/2026-11-16.md",
-    "journals/2026-11-23.md",
     "journals/2021_11_23.md",
     "journals/Pasted image 20261123125618.png",
-    "journals/2026-11-22.md",
-    "journals/2026-11-13.md",
     "journals/2026-11-07.md",
     "journals/2026-11-06.md",
     "journals/2026-10-25.md",
-    "journals/2026-11-15.md",
     "April 5th - April 12th 2026.md",
-    "202611221526.md",
-    "202611231021.md",
-    "202611231022.md",
-    "JL.md",
-    "journals/2026-11-21.md",
-    "journals/2026-11-19.md",
     "Pasted image 20261117030841.png",
     "Pasted image 20261117030657.png",
     "Untitled.base",
