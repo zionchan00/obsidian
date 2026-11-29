@@ -154,7 +154,7 @@
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -229,7 +229,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "journals/2026-11-13.md",
+                "file": "reflections/Personal Journal.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -332,10 +332,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "f1011d188784a988",
+  "active": "a72748a23ef5d2fd",
   "lastOpenFiles": [
-    "journals/2026-11-15.md",
+    "journals/2026-11-29.md",
+    "reflections/Personal Journal.md",
     "journals/2026-11-13.md",
+    "journals/2026-11-15.md",
     "journals/2026-11-16.md",
     "journals/2026-11-19.md",
     "journals/2026-11-21.md",
@@ -345,9 +347,7 @@
     "journals/2026-11-25.md",
     "journals/2026-11-26.md",
     "journals/2026-11-28.md",
-    "journals/2026-11-29.md",
     "journals/2021_11_09.md",
-    "reflections/Personal Journal.md",
     "journals/2026_09_26.md",
     "journals/2026_09_24.md",
     "reading/Superforecasting.md",
