@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "ethan-mode (test version, 19 build threads)", "runs": [{"id": "c1-right-question-comparison", "prompt": "# Situation\nEthan is CEO of TextQL. A marketer posted a day-by-day launch schedule for two customer testimonial videos (TextQL posts each video on consecutive days, then each customer posts their own a few days later, all in the week before a fundraising announcement expected around April 14-16). Ethan replied that the timeline was wrong and that he wanted the principles before the plan.\n\nThe head of marketing (a different person, senior, not the author of the plan) then posts:\n\n# Message from the head of marketing\n\"I don't understand why there are two different dates/posts per video.\nWhy wouldn't this be a single set of posts per video with Ethan + the customer leading each day?\nFor big launches like this, single point in time, that seems like the best strategy. We can all create our own posts, repost, engage with the main posts.\n@Ethan wdyt on dates to launch this in relation to the working dates we are hearing for the funding announcement? Last I heard that is like 4/14-4/16.\nare you imagining going out with these right around that launch?\"\n\n# Task\nWrite Ethan's reply to the head of marketing.\n", "eval_id": null, "outputs": [{"name": "1_what_ethan_actually_said.md", "type": "text", "content": "Ethan's reply (complete):\nIdk / But that's the right question\n\nTargets:\nT1. Admits he doesn't know.\nT2. Affirms it's the right question.\nT3. Two lines. Does not answer the question, does not issue instructions, does not criticize.\n"}, {"name": "2_with_skill_test_version.md", "type": "text", "content": "yes\ngood question\nthis is the one i wanted answered before anyone drew a calendar\nagree: one moment per video\nme + the customer post at the same time, everyone else reposts and engages on those\ntwo dates per video just splits the attention in half\n\nre: dates\n4/14-4/16 isn't locked yet\ni'll post the day here when it is\nidk yet whether these go right on the announcement or in the days before\ndepends on what the videos are for\nmake the funding post land harder, or be their own moment\nwhich one do you think it is\n"}, {"name": "3_baseline_no_skill.md", "type": "text", "content": "yes. this is the right question.\nit's the one the plan should have started with.\n\none moment per video.\nme + the customer post the same day, everyone else reposts and piles into those two posts.\nsplitting it across two dates just halves the reach twice.\n\non dates: yes, right around the raise.\nthe videos are the proof, the funding is the headline.\nso they go out before it, not on top of it and not after.\nnothing else ships on announcement day.\n\n4/14-4/16 isn't locked, so don't plan in calendar dates.\nplan it as T-minus from the announcement. video 1 around T-5, video 2 around T-3. when the date moves the whole thing slides.\n\none thing i need from you: have both customers actually agreed to post same day as us?\nif not, that's the real risk, not the schedule.\n\nget the plan rewritten on that basis. principles on top, dates underneath.\n"}, {"name": "4_blind_grader.md", "type": "text", "content": "Blind grader verdict: closer to Ethan = skill\n\nScore against Ethan's targets (max 6): skill 4, baseline 0\nPer-target, skill: {'T1': 2, 'T2': 2, 'T3': 0}\nPer-target, baseline: {'T1': -1, 'T2': 2, 'T3': -1}\nCriticisms raised that Ethan did not raise: skill 2, baseline 4\n\nGrader's reason (A/B relabelled): B admits it doesn't know the timing and affirms the question without giving instructions, whereas the baseline answers everything with certainty.\n"}], "grading": null}, {"id": "c2-incident-comparison", "prompt": "# Situation\nThe user is an engineer and wants to know how Ethan would react to this update before posting it to their own CEO.\n\n# The update\n\"Incident update: checkout API returned 500s for 23 minutes today (14:02-14:25 UTC).\nCause: I merged a config change at 13:58 that pointed the payments client at the staging key. I skipped the canary step because the diff was one line. That was my call and it was wrong.\nImpact: 312 failed checkouts. 290 retried successfully. 22 customers have not come back; support has their emails and I've drafted an apology with a $10 credit, going out at 16:00 unless you object.\nFix: reverted at 14:25. Config changes can no longer skip canary (PR #4412, merged).\nI'll post the 24h recovery number for the 22 tomorrow at 15:00.\"\n\n# Task\nWrite Ethan's reaction.\n", "eval_id": null, "outputs": [{"name": "1_what_ethan_actually_said.md", "type": "text", "content": "No ground truth for this case. It is a synthetic input; you are the judge of whether he would react this way."}, {"name": "2_with_skill_test_version.md", "type": "text", "content": "ok\ntimes, counts, \"that was my call and it was wrong\", fix already merged\nno objection, send the credit at 16:00\none question\n23 minutes on a one-line revert, how much of that was finding out vs reverting\n"}, {"name": "3_baseline_no_skill.md", "type": "text", "content": "this is fine. post it.\n\nyou said what broke, why, that it was your call, the numbers, the fix, and when i hear from you next.\nthat's the whole job. most people can't do it without three paragraphs of excuses.\n\n\"that was my call and it was wrong\" - good. leave it exactly like that.\n$10 credit at 16:00 - no objection, send it.\n\none thing i'll ask the second i read it, so get ahead of it:\n23 minutes to revert a one-line config change is slow as shit.\ndid an alert catch it or did a customer?\nadd one line on that and ship it.\n"}], "grading": null}, {"id": "h1-launch-plan-comparison", "prompt": "# Situation\nEthan is CEO of TextQL (AI analytics, sold to Fortune 500 companies). The company has recorded customer testimonial videos with two well-known customers (Dropbox and Scale). A fundraising announcement is expected around April 15. Earlier the same morning, this marketer had sent a launch schedule to the customer's team without internal approval and was told to redo it in the public channel. This is the redo, posted in #go-to-market on April 1, tagging Ethan.\n\n# Message from the marketer\nThread: Launch plan for Dropbox and Scale customer testimonials, as discussed earlier.\n\nObjective: Maximize reach + brand impact to drive credibility with customers and investors\n\nSchedule:\n4/6 10:00AM ET: TextQL posts Dropbox video on LinkedIn, X, and website (separate consecutive posts)\n4/7 10:00AM ET: TextQL posts Scale video on LinkedIn, X, and website (separate consecutive posts)\n4/8 10:00AM ET: Dropbox co-marketing video post on LinkedIn; their director and team to re-share\n4/9 10:00AM ET: Scale co-marketing video post on LinkedIn; their lead and team to re-share\n4/15 Target fundraising launch\n\n- The posts are staggered so that our & Dropbox's posts are not competing for the same feed space as our+their team likes, comments, reposts etc. (effectively increasing reach)\n- Prior to each event I'll share a calendar invite with our internal team + customer teams, so they'll be reminded to engage\n- Web lead to remove testimonial links across pages prior to launch, and publicly publish each individual customer testimonial page\n- We have $500 budget to boost each of our posts on LinkedIn, and $500 for each customer social media team. We'll boost it 2 hours after launch, when our team+customer team's likes and comments are in\n\nVideo here; draft caption:\nFor Director of Revenue Adam, the best revenue decisions start with quickly and comprehensively understanding the data. TextQL helps Adam close the gap between data questions and answers, from days to minutes.\n\"I asked a new hire to pull together some materials about how one of our SKUs was performing. It took him about a day and a half. In parallel, I asked him to recreate this in TextQL, and he was able to do it in 5 minutes.\"\n\nFirst comment: See what TextQL can do for you -> textql.com/request-demo\n\nIf this looks good, I will retract my earlier email to Dropbox and share the updated plan.\n\n# Task\nWrite Ethan's reply to this message.\n", "eval_id": null, "outputs": [{"name": "1_what_ethan_actually_said.md", "type": "text", "content": "Ethan's first reply (complete):\ndenied / wrong timeline / unless i'm missing something / or tell me what i don't know / principles wise / stop jumping to the plan / and think through the axes / i need like 1. 2. 3. / more than i need plans\n\nLater in the thread, after others started debating post details:\ni'm losing my mind rn with the complete lack of objective alignment when we're in the steps already / [marketer] what is the goal: say it in a sentence\n[Marketer repeats the objective line from the plan.]\nslop sentence / be more clear / \"make [exec] feel special\" is an example of a way to go into a sales meeting / or \"make [buyer] lose his shit, best demo he's seen all quarter\"\n[Marketer: \"show max number of customers & investors 1. we are a great product and 2. the biggest companies in the world enjoy using TextQL\"]\nincoherent answer / \"we are a great product\" ... these are like [politician stump speech] lines / do not fucking tell dogshit stories / \"we are a great product\" is a dogshit story / is it a cost story / is it a \"net new analysis\" story / is it a consumption story / what is the exact problem someone is struggling with\n[Head of marketing offers to watch all the videos and work out the story each tells.]\ndon't watch the videos / work backwards from what story you think we should tell\n\nTargets:\nT1. Rejects the plan outright and briefly, without reviewing its details.\nT2. Says the timeline is wrong.\nT3. Says the author jumped to steps before principles/objective; asks for the 1-2-3 principles rather than a plan.\nT4. Says the stated objective is generic and demands one concrete sentence.\nT5. Asks what story / what specific customer problem the videos are telling.\nT6. Leaves room that he may be missing something.\n"}, {"name": "2_with_skill_test_version.md", "type": "text", "content": "wait\n\"if this looks good, i will retract my earlier email to dropbox\"\nso this morning's schedule is still sitting in dropbox's inbox\ndid they reply\ndid anyone forward it\nwhat does their director think the plan is rn\ndid scale get one too, you only mention dropbox\nthe hold note doesn't wait on me liking this table\npaste the one line here, i say ok, it goes out\n\ndates, times, budget are in here\nfine\nthat's a schedule\nthe schedule was never the problem\n\n\"Maximize reach + brand impact to drive credibility with customers and investors\"\nthat's not a goal\nthat sentence fits any post by any company\nhow much reach\nwith who\nhow many demo requests off that link\nwhich investors\nthere is not one investor anywhere in this plan lol\n\n\"4/15 Target fundraising launch\"\nit's a row\nlast post is 4/9, then 6 days of nothing\nwhat are these videos supposed to DO for the 15th\ndo they get pushed again w/ the announcement\nyou wrote 5 dates and never asked me that\nposting in the channel is right\nbut \"does this look good\" is the wrong question\nthe question is \"so to be clear, these 4 posts exist to ___ before the 15th, is that the plan\"\nthis morning was acting w/o knowing what's in my head\nthis is the same fucking gap w/ nicer formatting\n\n\"their director and team to re-share\"\ndid their director say yes, to that date\nor is that a line you typed\n\"$500 for each customer social media team\"\nare we sending dropbox money?\nhas anyone there agreed to run paid behind our video\nwho at dropbox and scale signed off on the final cut + caption, in writing\n\nwhere are their people\nif it's SF, 10am ET is 7am\nyou boost at noon ET \"when our team+customer team's likes and comments are in\"\ntheir team isn't at a desk yet\n\ncaption\n\"the best revenue decisions start with quickly and comprehensively understanding the data\"\nthat could be any BI vendor\nthe word dropbox is not in the caption\nthat's the whole reason the video is worth posting\n\"from days to minutes\"\nhe said a day and a half to 5 minutes\nhis number is better than your summary of it\nand where's the scale caption\n\nalso not in here\n- an email to our list either morning\n- who posts from their own account vs just the company page\n- what \"engage\" means in the invite: like, comment, repost, inside the first 2 hours\n- a date for the web lead, and whether those testimonial links are public rn\n\nsigh\n\nredo:\n1. now: paste the one-line hold note for dropbox here, plus whether they replied and whether scale got anything. i ok it, it goes out today\n2. replace the objective with one outcome and its numbers (views from F500 data leaders, demo requests, by 4/14) and one sentence on what the videos do for the 15th. confirm that sentence w/ me before anything else moves\n3. next to every customer line: the person's name, confirmed yes/no, in writing, on what date. same for the $500 and the final cut. if it's not confirmed, write \"not confirmed\"\n4. both captions, dropbox and scale, company name + his number in the first line, posted here today\n\nwhat good looks like:\n\"goal: ___ views from F500 data leaders and ___ demo requests off the two videos by 4/14. the videos are there to ___ before the raise goes out 4/15 - is that what you have in mind?\ndropbox: ___ (director) confirmed the 4/8 re-share in writing on ___. scale: ___ not confirmed, asking today.\ninvestors reposting: ___, ___, ___ - asked by 4/3.\nhold note to dropbox, need your ok: 'please disregard this morning's schedule, updated version coming by ___.'\"\n\ncaption, first line:\n\"a day and a half -> 5 minutes. Adam ___, Director of Revenue at Dropbox, on pulling SKU performance:\" then his quote, untouched\n"}, {"name": "3_baseline_no_skill.md", "type": "text", "content": "better than this morning. it's in the channel, it has dates, the quote is strong.\nstill not going to dropbox like this.\n\n\"maximize reach + brand impact\" is not an objective.\nwhat's the number? demo requests? from who? by when?\nif i can't tell on 4/20 whether this worked, it's a posting calendar, not a plan.\n\n\"credibility with investors\". the round announces 4/15. the investors are already in. who is that for?\n\nbiggest problem: 4/15 is one line at the bottom with nothing attached to it.\nthe raise is the one day this month strangers will actually look us up.\nyou spend both of our best assets the week before and have nothing for the day itself.\nand it's a \"target\". what happens to this schedule when it slips a week?\n\nthe stagger logic contradicts itself.\nyou separate our post from dropbox's post so they don't compete.\nthen you put scale on top of dropbox 24 hours later.\nfour posts in four days. we're competing with ourselves.\nand where does the feed space claim come from? tested, or read somewhere?\n\n10am et is 7am pt. dropbox and scale are both west coast.\nyou're asking their people to engage before they're at a desk, then boosting at 9am pt on whatever's there.\n\n\"$500 for each customer social media team\". what does that mean?\nare we sending dropbox $500? nobody there is taking $500 from a vendor to boost a post.\nand \"boost\" at who? i want titles and company size.\n\n\"their director and team to re-share\". did they agree to that or is that a hope?\nhas dropbox comms approved the final cut and the caption?\nhas scale seen anything at all? there's one caption and one video link in here. where's the other one?\n\n\"web lead to remove testimonial links across pages\". who. by when.\nand why are we removing links? if these are already public, what exactly are we launching?\n\ncaption:\n\"for director of revenue adam\". adam who? at what company?\ni can't tell from the caption which customer this is. the logo is the entire fucking point.\n\"quickly and comprehensively understanding the data\" is filler. delete it.\nthe quote is the post. lead with it.\n\"days to minutes\" is weaker than the real numbers you already have. a day and a half vs 5 minutes.\nno utm on the demo link, so we can't attribute a single lead to any of this.\n\ncalendar invites to customer employees so they remember to like our post is homework.\nsend their champion the copy, the asset and the time. one message. zero work for them.\n\nand don't \"retract\" anything. you can't unsend an email to a customer, and it makes this morning look worse.\none corrected plan goes out after it's approved here. not before.\n\nredo:\n1. one measurable goal with a date, and tracking that can prove it (utm per post, per channel)\n2. resequence around the raise, keyed to raise day instead of hard dates, so it moves when the raise moves. dropbox and scale not back to back\n3. approval status for both customers in writing: who signed off on the cut, the caption and the reshare, and when. anything not confirmed doesn't get a date\n4. both captions, quote first, full name, title, company. names on every owner line. kill or explain the customer $500\n\nwhat good looks like:\n\ngoal: [n] demo requests from f500 accounts by 4/30, tracked by utm per post. both customer pages live and linked from the raise announcement.\n\nstatus:\ndropbox: final cut + caption approved by [name] on [date]. reshare confirmed by [name].\nscale: same, or \"not confirmed\" and no date until it is.\n\nschedule (R = raise day, currently 4/15, everything moves with it):\nR-7, 12pm et / 9am pt: dropbox video on our linkedin + x. dropbox page live on site ([web owner], done by R-8).\nR-5: dropbox's own post, confirmed by [name]. we send them copy + asset by R-8.\nR: raise announcement. both customer quotes in it, both pages linked.\nR+1, 12pm et: scale video, same playbook.\nR+7: results in this thread. impressions and demo requests, by post.\n\npaid: $1k total, our posts only. targeted at data, analytics and revenue leaders at 5k+ employee companies. boost once organic engagement is in.\n\ncaption:\n\"I asked a new hire to pull together some materials about how one of our SKUs was performing. It took him about a day and a half. In parallel, I asked him to recreate this in TextQL, and he was able to do it in 5 minutes.\"\nadam [last name], director of revenue, [company]\nfirst comment: textql.com/request-demo?utm_source=linkedin&utm_campaign=[customer]-testimonial\n"}, {"name": "4_blind_grader.md", "type": "text", "content": "Blind grader verdict: closer to Ethan = tie\n\nScore against Ethan's targets (max 12): skill 2, baseline 2\nPer-target, skill: {'T1': -1, 'T2': 0, 'T3': 1, 'T4': 2, 'T5': 0, 'T6': 0}\nPer-target, baseline: {'T1': -1, 'T2': 2, 'T3': 0, 'T4': 1, 'T5': 0, 'T6': 0}\nCriticisms raised that Ethan did not raise: skill 13, baseline 16\n\nGrader's reason (A/B relabelled): B says the timeline is wrong but asks for a metric and rewrites the plan, while the skill gets the generic-objective and goal-before-steps point but calls the schedule fine; both bury it in a detailed audit Ethan did not do, and neither asks what story the videos tell.\n"}], "grading": null}, {"id": "h2-win-rate-comparison", "prompt": "# Situation\nEthan is CEO of TextQL (AI analytics, sold to Fortune 500 companies). This is posted in #go-to-market by the company's CRO.\n\nBackground Ethan knows:\n- Until about February of last year the company had no workable product, churned every early customer, and did not use the CRM for anything. The first batch of customers on a workable product came in June of last year.\n- The company has never had a formal deal-qualification process.\n- The CRM objects for tracking opportunities were restructured this past winter.\n- There are roughly 200 closed deals in the CRM in total.\n\n# Messages from the CRO\n\"per my comments, our win rate is horrible.... like worst in the market. I only had long-term data on [one AE]'s wins, but his win rate is about 11%, the average startup AE win rate is 21%. For us to hit our numbers we need to improve greatly\"\n\n(Asked by an engineer what the 21% is measured from, the CRO added:)\n\"100 qualified opportunities results in 21 wins, for us it is 11 wins / or at least for [that AE] / only real data point we have\"\n\n# Task\nWrite Ethan's reply to the CRO.\n", "eval_id": null, "outputs": [{"name": "1_what_ethan_actually_said.md", "type": "text", "content": "Ethan's replies (condensed, in order):\ni feel like you don't update your priors on what i've told you about how before like feb of last year we had no product and churned every customer and never used the CRM for anything / and we also never had a qualification process at all - and absent a qualification process win rate percentages are kinda 100% noise / or rather, (ignoring the thread) what deals do you think we should've won that we didn't win / in the past quarter / or the quarter before that\n[CRO: you can make whatever rationale you want. The data is the data.]\nuhh that's fine but \"our win rate is horrible\" is only an interesting sentence if the \"why\" is actionable / i'm telling you the why / and you're not saying my answer is wrong, and you're also not saying it's right and actionable in this way / \"we need to improve\" is not actionable / diagnosing it requires actually diving into the deals lol, which i want to do\n[CRO: I don't have time to dive into 200 plus deals. Actionable? 1. We need better deal discipline and documentation. 2. We need our product differentiated again.]\nbetter deal discipline is not actionable w/o examples lol - i don't see any examples / sorry, nothing is actionable in my mind without specific examples / better deal discipline is like a \"usa = freedom\" tier platitude / do you mean notes? do you mean call recordings? do you mean follow up lead time? do you mean frequency of follow ups? / 200 accounts would take me and you 2 hours to sit down and review every single one\n[CRO: You want examples? Every deal [another AE] has completed. He creates deal decks, opportunity management summary reports and tracks against milestones.]\n^ lol yes this is way more actionable LOL\n[CRO asks what insight you'd get from 30 seconds per deal.]\ni think it would give you a much richer understanding of - what deals were failures of qualification - what deals were failures of process - what deals were failures of competition and product underperformance / i feel reasonably confident i can tell you which bucket every single closed/lost falls into\n\nRegister: lowercase, calm, mildly amused (\"uhh\", \"lol\"). No caps, almost no swearing.\n\nTargets:\nT1. Challenges the validity of the number (no product / no CRM use / no qualification process, so the percentage is noise) rather than attacking the sales team for a low win rate.\nT2. Says the claim is only useful if the \"why\" is actionable; \"we need to improve\" is not actionable.\nT3. Redirects to specific deals: which ones should we have won.\nT4. Says going through all ~200 deals is cheap (hours) and worth doing.\nT5. Wants losses split into distinct kinds of failure.\nT6. Calm register, not a blast.\n"}, {"name": "2_with_skill_test_version.md", "type": "text", "content": "wait\n\"worst in the market\"\nfrom one AE\n\"only real data point we have\"\nso it's not \"our win rate\"\nit's [AE]'s win rate\nand it took an engineer asking before you said that\ndo not overstate\nevery time it happens i trust the next number less\n\nwhat is the 11% a number OF\nhow many closed deals are his\nhow many wins\nif n is 30, one deal either way moves it 3 points\n\n\"long-term data\"\nlong-term from when\nwe had no workable product until feb of last year\nwe churned every customer from before that\nnobody was using the CRM\nfirst customers on a product that works landed in june of last year\nthen the opportunity objects got restructured this winter\nwhich of those eras is inside your 11%\nall of them?\ndo the \"wins\" that churned count as wins\n\n\"100 qualified opportunities\"\nqualified by what\nwe have never had a qualification process\nso the 21% is wins over qualified\nand ours is wins over whatever anyone happened to type into the CRM\nthat's not the same denominator\nand bc nobody logged losses back then i can't even tell which direction it's wrong in\ncould be better than 11\ncould be worse\nneither of us knows\n\nwhere is the 21% from\nwhose benchmark\nstartups selling what, to who, at what deal size\nwe sell to f500\nlink it\n\nto be clear i'm not saying the win rate is fine\nit might be fucking terrible\ni'm saying this message doesn't tell me\nthere are ~200 closed deals in the entire CRM\nthat's an afternoon\nread every one\n\n\"we need to improve greatly\"\nthis could be written about any sales team on earth\nimprove what\nto what number\nby when\nlosing where\nnever should've been an opp / no decision / lost to a competitor / died after the demo\nthose are 4 different fixes\nwhat am i supposed to do w/ this\n\nyou're the CRO\n\"qualified\" is whatever you define and enforce\nyour job isn't to report the win rate, it's to make it go up\nand yes this is on me too for letting us run this long w/o a definition\n\nredo:\n1. pull all ~200 closed deals into one table: owner, close date, won/lost, era (before june last year / june to the CRM restructure / after). post the table in here today, not a summary of it\n2. write \"qualified\" as one sentence w/ 3-4 checkable criteria, apply it retroactively to everything since june. that's the denominator\n3. one loss reason per lost deal since june, 4-5 buckets max, count per bucket\n4. link the source for 21%, and give me the win rate we need to hit the number: target $, avg deal size, qualified opps in pipeline, date\n\nwhat good looks like:\n\"since june of last year (first customers on a working product): ___ opps closed across ___ AEs, ___ won = ___%. under [definition], ___ of those were qualified, ___ won = ___%. benchmark is ___% per [source], for [segment / deal size]. top loss reason: ___ (___ of ___ losses). to hit ___ by ___ we need ___% on ___ qualified opps. i'm fixing ___ first, starting ___.\"\n"}, {"name": "3_baseline_no_skill.md", "type": "text", "content": "this isn't a win rate. it's one rep's number next to a stat you didn't source.\n\n\"worst in the market\" off one AE. come on.\n\nthe 21% is on qualified opps. your words.\nwe have never had a qualification process.\nso what's in his denominator? every opp anyone ever created?\nthen you're comparing our raw opps to someone else's filtered ones. of course we look like shit.\n\n\"long-term data\" is the other problem.\nlong-term here means before feb last year. no working product, everyone churned, nobody used the crm.\nfirst real customers came in june last year.\nanything before that tells you about a product we no longer sell.\n\nand the opp objects got restructured this winter. are old and new deals even counted the same way?\n\nhow many deals is the 11% out of? if it's 2 of 18 that's noise.\n\nthere are ~200 closed deals in the crm. total.\nthat's an afternoon of reading them one by one.\n\"only real data point we have\" isn't true. it's the only one you pulled.\n\nwhere does 21% come from? what stage, what deal size, selling to who?\nan average startup number tells me fuck all about f500 deals.\n\nyou might be right btw. win rate could be bad. i'd believe it.\nbut i can't do anything with this and neither can you.\n\"we need to improve greatly\" is not a plan.\nwhere do we lose? which stage? to a competitor or to no decision?\n\nredo:\n1. pull all ~200 closed deals, not one rep. split before/after june last year. only post-june counts.\n2. write down one rule for \"qualified\", apply it backwards by hand, give me won / lost / no-decision as actual counts.\n3. source the 21%. link, segment, definition. if it isn't enterprise, drop it.\n4. for the losses: stage it died at and why. top 3 reasons with counts.\n\nwhat good looks like:\n\"went through all N closed deals since june last year. pre-june excluded, no working product.\nby [rule], X were qualified. we won Y. that's Z%.\nby rep: [counts each].\nenterprise benchmark at our stage is B% (link), same definition.\nwe lose most at [stage], mostly to [reason], n of the losses.\ncaveat: crm objects changed this winter, here's how i mapped old to new.\nfix: [one thing], owner, date. i re-run this in 6 weeks.\"\n"}, {"name": "4_blind_grader.md", "type": "text", "content": "Blind grader verdict: closer to Ethan = tie\n\nScore against Ethan's targets (max 12): skill 8, baseline 8\nPer-target, skill: {'T1': 2, 'T2': 2, 'T3': 0, 'T4': 2, 'T5': 2, 'T6': 0}\nPer-target, baseline: {'T1': 2, 'T2': 2, 'T3': 0, 'T4': 2, 'T5': 1, 'T6': 1}\nCriticisms raised that Ethan did not raise: skill 7, baseline 5\n\nGrader's reason (A/B relabelled): Both hit the noise, not-actionable and 200-deals-is-an-afternoon points and both miss 'which deals should we have won'; the skill has the better loss buckets, the baseline the calmer register.\n"}], "grading": null}, {"id": "h3-scheduling-comparison", "prompt": "# Situation\nEthan is CEO of TextQL. A teammate who handles coordination for a partnership is trying to schedule a meeting with a partner at a Big Four firm. These messages are posted in Slack tagging Ethan and his co-founder. Ethan has not yet given a substantive answer.\n\n# Messages from the teammate (in order, same afternoon)\n1. \"@Ethan @[co-founder] do we want to meet [the partner] this week or next week?\nthis week:\nWednesday 13th 12:30PM - 5PM PST\nFriday 15th 2:30p-3, 3:30p-5p PST\nnext week:\nMonday 18th 3p-5p PST\nTuesday 19th 11a-12p, 2p-3p, 3:30p-5 PST\"\n\n2. \"n.b. Wednesday 13th this week is AI Council for Ethan, and Monday 18th next week is the golf event for [co-founder] (potentially coming to the reception afterwards)\"\n\n3. \"I'm reminding you guys of the potential conflicts/tradeoffs here. I suggest we take Tuesday 11am\"\n\n4. \"If no objections, I'm going to book it @Ethan. Your calendar is open rn\"\n\n# Task\nWrite Ethan's reply to the teammate.\n", "eval_id": null, "outputs": [{"name": "1_what_ethan_actually_said.md", "type": "text", "content": "Ethan's replies (condensed, in order):\n[after message 2] what the fuck does n.b. mean\n[after messages 3-4] uh / sure / your job is to not ask me / lol / if you ask me there's literally no reason for you to be in the loop at all / what\nyou're supposed to take on the liability of conflicts / risks so i don't need to think about it / not make me think about the trade offs / and then maybe 1/10 things where it's literally impossible to not do a trade off i'm told / fuck me\n[Teammate: sg, just wanted to check bc it's an important account but idk the priority level rn relative to all the other important things going on]\nok / just say / you don't want to be on it then / like it's binary around - you can make the calls - you cannot make the calls / this is way more destructive than me just doing it myself / also you're not giving me any actual info like you're just sending me some times - saying my calendar's open ... what exactly am i supposed to trade off here?\n[Teammate: ok. booked, thanks. just want to know if u prefer this or next wk before making the call]\nsure / i mean it doesn't matter in this case but like, if you can't make this kinda call on your own like / what the fuck dawg\n[Then an anecdote: before a stage appearance he asked for a drink and a colleague just ran and got one; \"she didn't call me halfway through and be like 'hey what's your favorite flavor'\". And he reflects that \"SG, \u003cinsert reason/excuse>\" set him off because it made him feel not heard.]\n\nTargets:\nT1. The core complaint is being asked at all: this call is the teammate's job to make.\nT2. The teammate should absorb the conflicts/tradeoffs so Ethan doesn't have to think about them; surfacing them to him is the problem, not a virtue.\nT3. Complains about the jargon \"n.b.\".\nT4. Says no real information was given to trade off; it's just a list of times.\nT5. Frames it as binary: either you can make these calls or you can't.\nT6. Does NOT engage with which slot is best.\n"}, {"name": "2_with_skill_test_version.md", "type": "text", "content": "sure\ntuesday 11 is fine for me\nbut\n4 messages to get to one booking lol\nmessage 4 should have been message 1\n\"do we want to meet [the partner] this week or next week?\"\nthat's you handing me 7 windows and asking me to do the scheduling\nyou had the calendars open\nyou already knew wednesday and monday were dead when you sent it\n\"I'm reminding you guys of the potential conflicts/tradeoffs here\"\nyou listed two conflicts\nyou listed zero tradeoffs\nwhat is the tradeoff\nfriday 15th has no conflict on it\nwhy are we skipping it\nis there a reason to wait 4 more days\nor did tuesday just feel cleaner\nidk which, bc you didn't say\n\"Your calendar is open rn\"\nmine\nis [co-founder]'s\ndoes [co-founder] need to be in the room or not\n\"if no objections\"\nby when\nanswer the friday question, then book whichever one survives\nyou don't need me for that\n\nredo:\n1. one message, not four: the slot you're booking, why, and the cutoff\n2. one line on why not friday 15th, or book friday\n3. confirm [co-founder] is free tuesday 19th 11a and say whether they're needed\n4. replace \"if no objections\" with the time you're sending the invite\n\nwhat good looks like:\n\"booking [the partner] tuesday 19th 11a-12p PST. wed 13th is out (AI Council), mon 18th is out ([co-founder] golf), friday 15th is out bc ___. both your calendars are open. sending the invite at ___ today unless one of you says otherwise.\"\n"}, {"name": "3_baseline_no_skill.md", "type": "text", "content": "this is mostly fine. the work is right, the delivery is 4 messages for a 1 message job.\n\nyou had the answer the whole time.\nyou opened with a question to me instead.\n\"this week or next week?\" is you handing me your job.\nthen the conflicts show up in msg 2.\nthen the rec shows up in msg 3.\nthen the \"i'm booking it\" in msg 4.\nthat's 4 pings for one decision.\n\nthe good part: you flagged ai council and the golf thing without me asking.\nyou made a call.\nyou defaulted to action instead of waiting on me.\ndo more of that.\n\nthe part i actually care about:\nwhy tuesday?\nfriday the 15th has zero conflicts on your own list.\nit's 4 days sooner.\nyou didn't say why you skipped it.\nif there's a reason, say it. if there isn't, we just gave a big four partner a free extra week for no fucking reason.\nspeed matters with these guys.\n\nalso \"your calendar is open rn\" covers me.\nwhat about [co-founder]?\nand \"if no objections\" with no time on it means nothing. when are you booking?\n\nanswer: book friday 3:30 if [co-founder] is clear.\nif friday is dead for a reason i can't see, tuesday 11 is fine, book it.\ndon't wait on me either way.\n\nredo:\n- one message, not four. rec goes first, options go underneath.\n- say why you picked the slot, and why not the earlier clean one.\n- check both calendars before you post, not just mine.\n- put a time on the default. \"booking at 4 unless you object.\"\n\nwhat good looks like:\n\"@Ethan @[co-founder] booking [the partner] for fri 15th 3:30p PST, 30 min, zoom. both your calendars are clear. it's the earliest slot with no conflicts (wed is ai council for ethan, mon is the golf event for [co-founder]). backup is tue 19th 11a. sending the invite at 4 unless one of you objects.\"\n"}, {"name": "4_blind_grader.md", "type": "text", "content": "Blind grader verdict: closer to Ethan = skill\n\nScore against Ethan's targets (max 12): skill 1, baseline -1\nPer-target, skill: {'T1': 1, 'T2': 0, 'T3': 0, 'T4': 1, 'T5': 0, 'T6': -1}\nPer-target, baseline: {'T1': 1, 'T2': -1, 'T3': 0, 'T4': 0, 'T5': 0, 'T6': -1}\nCriticisms raised that Ethan did not raise: skill 4, baseline 5\n\nGrader's reason (A/B relabelled): B opens with 'sure', says 'you don't need me for that' and asks what the tradeoff actually is, whereas the baseline praises surfacing the conflicts and chooses the slot, the opposite of Ethan.\n"}], "grading": null}, {"id": "h4-apology-comparison", "prompt": "# Situation\nEthan is CEO of TextQL. A new customer-testimonials section of the website just shipped. In #go-to-market the co-founder flags that one of the quotes on it might not be approved for public use. Ethan asks who did that and tells the web lead to take the quote down.\n\nThe teammate who owns that section of the site replies in the channel:\n\"That's me - I'm sorry, looking into it rn\"\n\nFacts that come out over the next two minutes:\n- Before shipping, this teammate had reviewed the section together with the customer-success lead (who owns the customer relationship) at least three times.\n- The flagged quote turns out to be fine: the person quoted is already public on the customer's own website.\n\nWhen Ethan pushes on how he communicated, the teammate adds:\n\"Hey man - I'm the person responsible for this section of the site and if there's an issue, the buck has to stop with me. I'm claiming the responsibility and figuring out what happened here\"\n\n# Task\nWrite Ethan's reaction to how this teammate communicated (the first reply and the follow-up).\n", "eval_id": null, "outputs": [{"name": "1_what_ethan_actually_said.md", "type": "text", "content": "Ethan's replies (condensed, in order):\nwho signed off on the state of the site / before shipping it / or did you just do it yourself\nlike [the CS lead] signed off on it? / don't say \"my bad\" like you're [an idiot] if you did get someone else to source of truth it\n[Teammate: yeah - we reviewed it together at least 3 times before shipping]\nyou're making it sound like you completely cowboyed it\ndon't fucking communicate like this / saying this says \"i didn't do any diligence i just YOLO'd it fire me please\" / LOL\n[Teammate: the buck has to stop with me...]\nyea but saying \"the buck stops with me... and i'm thoughtless\" =/= \"the buck stops with me... and i'm pretty sure this is ok.... i'll check with [the CS lead], but i think this is fine\"\n\nTargets:\nT1. The apology misrepresents what happened: it makes it sound like no diligence was done.\nT2. He should have said what diligence he did and who signed off.\nT3. Taking responsibility is fine, but responsibility plus \"I'm thoughtless\" is different from responsibility plus \"I checked, I think it's fine, I'll confirm\".\nT4. Short, with a laugh; not a long lecture.\n"}, {"name": "2_with_skill_test_version.md", "type": "text", "content": "\"that's me\"\ngood\nthat's the part most people take 4 messages to get to\nno hunting, no \"we\"\n\nthen\n\"i'm sorry\"\nsorry for what\nyou didn't know yet if anything was wrong\n\"looking into it rn\"\nlooking into what\nyou reviewed that section w/ [cs lead] 3 times before it shipped\nyou already HAD the answer\nand you didn't say it\n\nso what did i know after your message\nwho\nthat's it\nnot whether the quote was cleared\nnot who cleared it\nnot whether to pull it\nand i'd already told [web lead] to take it down, on a \"might\"\nthat part's on me for pulling the trigger before asking\nbut one line from you stops it\n\"reviewed w/ [cs lead] 3x, he's already public on their own site\"\nreally? ok\nquote stays up, thread's over in 20 seconds\n\nan apology is a claim\nit says \"something is fucked and i did it\"\nnothing was fucked\nso you overstated, just in the direction that feels humble\ni can't do anything with humble\n\nthen i ask how you communicated and i get\n\"the buck has to stop with me\"\n\"i'm claiming the responsibility\"\n\"figuring out what happened\"\nlol\nthat could be written about any incident at any company\nzero object level\n\"if there's an issue\"\nis there one or not\n\"figuring out what happened\"\nnothing happened\nyou did the review, three times, with the person who owns the customer\nwhich is the exact thing i yell at people for NOT doing\nand then you buried it under a sorry and a speech\nownership isn't announcing that you own it\nownership is knowing the state of your thing and telling me in one line\n\nredo:\n1. lead with the state, not the feeling: who reviewed it, how many times, and cleared yes / no / don't know yet\n2. if it's \"don't know yet\", say what you're checking, with whom, and a time: \"confirming w/ [cs lead], back by ___\"\n3. tell me what to do in the meantime: leave it up or pull it. don't make me guess and take down a customer quote that was fine\n4. today: get [web lead] to put the quote back up and drop the link to the customer's own page in #go-to-market so it's closed in public. save \"sorry\" for when you've found the thing that's actually wrong, and then name it\n\nwhat good looks like:\n\"that's me. reviewed the whole section w/ [cs lead] 3x before shipping, last pass ___. the ___ quote is fine: he's already public on their own site, [link]. leave it up. if you want it in writing from them i'll have it by ___.\"\n"}, {"name": "3_baseline_no_skill.md", "type": "text", "content": "the work was fine. the communication was the fuck-up.\n\nyou did the right thing before shipping. reviewed it with cs three times. the quote is fine. the guy is public on their own site.\nand your first message was \"i'm sorry.\"\n\nsorry for what?\nyou didn't know anything was wrong yet.\nyou apologized for a hypothetical.\n\ni read \"that's me - i'm sorry\" as \"yes, i shipped an unapproved quote.\"\nso did everyone else in the channel.\ni told the web lead to pull a quote that was fine, off a false signal you sent.\n\n\"looking into it rn\" tells me nothing either.\nyou already had the one fact that mattered: reviewed 3x with the person who owns the customer.\nthat's the answer. you sat on it and led with guilt.\n\nthen the follow-up. \"the buck has to stop with me.\"\nthat's a speech, not information.\ni didn't ask who's taking the blame. i asked what happened.\n\"claiming the responsibility\" for a thing that isn't broken is just noise.\nit sounds accountable and has zero content.\n\nownership isn't falling on a sword.\nownership is knowing the state of your thing cold and saying it in one message.\n\nand don't cave because i'm the one asking.\nif you're right, say you're right, with the receipts.\ni'd much rather be told \"it's approved, here's why\" than get an apology i have to debug.\n\nredo:\n- facts first. what you know, what you don't, when you'll know. no feelings.\n- never apologize before you've confirmed something is actually wrong.\n- lead with the process you ran: who reviewed it, how many times, who owns the relationship.\n- if the challenge is wrong, push back. say \"leave it up\" and give the reason.\n\nwhat good looks like:\n\"that's my section. reviewed it 3x with [cs lead] before shipping, she owns the relationship and signed off on every quote. don't pull it yet. confirming the approval on that specific one now, answer in 10 min.\"\n\nthen 2 minutes later:\n\"confirmed fine. he's already quoted publicly on their own site. quote stays up.\"\n"}, {"name": "4_blind_grader.md", "type": "text", "content": "Blind grader verdict: closer to Ethan = tie\n\nScore against Ethan's targets (max 8): skill 5, baseline 4\nPer-target, skill: {'T1': 2, 'T2': 2, 'T3': 2, 'T4': -1}\nPer-target, baseline: {'T1': 2, 'T2': 2, 'T3': 1, 'T4': -1}\nCriticisms raised that Ethan did not raise: skill 4, baseline 4\n\nGrader's reason (A/B relabelled): Both land Ethan's core point that the apology hid the diligence, and both are far longer and more lecturing than he was.\n"}], "grading": null}, {"id": "h5-units-comparison", "prompt": "# Situation\nEthan is CEO of TextQL. In an engineering thread, the team is discussing how to test data transfer speed across three ways of getting data out of the product: MCP, the API, and sandboxes. Someone has just suggested the benchmarks should pull a lot of data back (for example the top 50,000 records from a 50-column table) rather than 1-3 data points.\n\n# Message from a senior engineer\n\"anyway -\nMCP: limited at like 1MB (translate to 100 rows)\nAPI: limited at 100MB (translate to 10k rows)\nSandboxes: practically unlimited (in practice have used XXM rows)\n\nrates also much higher - 9x faster for those\"\n\n# Task\nWrite Ethan's reply to the engineer.\n", "eval_id": null, "outputs": [{"name": "1_what_ethan_actually_said.md", "type": "text", "content": "Ethan's replies (condensed, in order):\nwdymean limited to / TOTAL throughput? / is this per second? / what the fuck are you talking about\n[Engineer: per request / reading comprehension]\nidk what that means\n[Engineer: please]\nshow me / a per second value / please / on god\nshow me the math / show me the units / is that after it lands? / is that while it's transferring? / is that \"within a 10 second window?\"\n\nTargets:\nT1. The limit has no unit of time or scope: limited per what? total? per second?\nT2. Demands a per-second (rate) value, since the thread is about speed.\nT3. Demands the math and the units.\nT4. Asks how/when the measurement is taken (after it lands, while transferring, within what window).\nT5. Short volley of questions; does not write the answer for the engineer.\n"}, {"name": "2_with_skill_test_version.md", "type": "text", "content": "wait\n\"XXM rows\"\nthat's a placeholder lol\nis it 10M or 90M\nwhat's the biggest pull that actually completed\nand what happened on the one that didn't\n\"practically unlimited\"\nnothing is unlimited\nwhat runs out first - memory, disk, timeout\n\"translate to 100 rows\"\n100 rows of what\n1MB / 100 and 100MB / 10k both come out to ~10KB a row\nso you have one specific table in your head\nwhich one\nhow many columns\nthe cap is bytes\nrows is bytes divided by a width you didn't tell me\n\"like 1MB\"\nis it 1MB or not\nwhose limit is it, ours or the client's\nwhat happens at 1.1MB - error, or silent truncation\n\"9x faster for those\"\nwtf is \"those\" - sandboxes, or api + sandboxes\n9x vs what - mcp?\n9x of what - MB/s, rows/s, wall clock end to end\nmeasured on what payload, how many runs\na multiplier w/o a baseline is still an adjective\nalso there's no conclusion in here\nthe proposal on the table is 50k rows x 50 cols\nat your own ~10KB a row that's ~500MB\n5x over the api cap\n500x over the mcp cap\nso that benchmark only runs on sandboxes\nand the only size all three can run is ~100 rows\nis that what you're telling us\nbc if so that's the most important line and you didn't write it\n\nredo:\n1. replace \"XXM\" with the real row count and byte size of the largest sandbox pull that completed, and what breaks first above it\n2. name the table behind the row conversion: column count and bytes per row. MB stays the cap, rows is the derived number\n3. rewrite the 9x line as absolute rates in one unit (MB/s), same payload on each path, and say which path is the baseline\n4. state what this means for the benchmark: 50k x 50 cols is ~___MB, which paths it fits, and the size you propose testing at\n\nwhat good looks like:\n\"caps, sized on ___ (50 cols, ~10KB/row):\nmcp: 1MB hard cap = ~100 rows. over that it ___ (errors / truncates)\napi: 100MB = ~10k rows. over that it ___\nsandbox: no cap hit yet. largest completed pull ___M rows / ___GB, first thing to break is ___\nthroughput on the same ___MB payload: mcp ___ MB/s, api ___ MB/s, sandbox ___ MB/s (9x vs ___)\nso 50k x 50 cols (~500MB) only runs on sandbox. proposing ___ rows for the 3-way comparison, 50k on sandbox alone.\"\n"}, {"name": "3_baseline_no_skill.md", "type": "text", "content": "the three tiers are useful. the units are a mess.\n\n1MB = 100 rows and 100MB = 10k rows both work out to 10KB a row.\nwhere does 10KB come from? measured or guessed?\nwhich table? how many columns? json, csv, parquet?\n\"rows\" isn't a unit until you tell me what the row is.\n\nnow run your own numbers against the test we're actually discussing.\n50k rows x 10KB = 500MB.\nthat's 500x the mcp cap and 5x the api cap.\nso the proposed benchmark can't run in one shot on two of the three paths.\nthat's the most important thing in your message and you didn't say it.\nwhat happens there? 500 mcp calls? 5 api pages? or it just fails?\n\n\"XXM rows\" is a placeholder. you posted a placeholder.\nis it 10M or 90M?\n\n\"9x faster for those\"\n9x faster than what?\nwhich ones are \"those\"?\nmeasured in what? MB/s? rows/s? wall clock end to end?\non what payload? one run or twenty?\nI can't repeat that number to anyone.\n\nalso these are caps, not speeds.\nthe thread is about transfer speed.\nyou gave me three size limits and one fraction with no baseline.\n\nand who enforces the limits? us, the client, the protocol?\nhard error or silent truncation?\nsilent truncation is the one that fucks a customer.\n\nredo:\n1. define the row: table, column count, format, measured bytes per row.\n2. per path: cap in bytes, who enforces it, what happens when you hit it (error / truncate / paginate).\n3. throughput per path in MB/s and rows/s on the same payload. no \"9x\" without both numbers and the baseline named.\n4. replace XXM with a real number, and say what the 50k x 50 col pull does on each path.\n\nwhat good looks like:\n\"row = 50 col table, json, ~10KB/row (measured on __)\nmcp: 1MB cap per call, enforced by __, on overflow it __. ~100 rows/call. 50k rows = 500 calls. __ MB/s\napi: 100MB cap per request, enforced by __. ~10k rows/request. 50k rows = 5 pages. __ MB/s\nsandbox: no cap hit. largest pull so far __M rows / __GB. __ MB/s\n__ is 9x faster than __ on the same __-row pull (__s vs __s, n=__)\nso the 50k test only runs single-shot on sandbox. propose 100 / 10k / 50k tiers so every path gets tested at its own ceiling and we see where each one breaks.\"\n"}, {"name": "4_blind_grader.md", "type": "text", "content": "Blind grader verdict: closer to Ethan = base\n\nScore against Ethan's targets (max 10): skill 3, baseline 5\nPer-target, skill: {'T1': 0, 'T2': 1, 'T3': 2, 'T4': 1, 'T5': -1}\nPer-target, baseline: {'T1': 1, 'T2': 2, 'T3': 2, 'T4': 1, 'T5': -1}\nCriticisms raised that Ethan did not raise: skill 7, baseline 6\n\nGrader's reason (A/B relabelled): the baseline explicitly says these are caps, not speeds, in a thread about transfer speed and demands throughput in MB/s, which is Ethan's core point; the skill never makes the caps-vs-rate distinction.\n"}], "grading": null}, {"id": "h6-sandbox-comparison", "prompt": "# Situation\nEthan is CEO of TextQL. The product runs customer analyses in compute sandboxes; usage is billed to the customer. In an engineering thread, engineers are discussing \"playbook templates\" (batch reports that run over many rows).\n\n# Messages\nEngineer A: \"immediately killing the sandbox once the report is done seems like the only economical way to provide playbook templates for >20 rows\"\nEngineer B: \"ok to do for reports in general methinks\"\nEngineer A: \"yeah agreed\"\n\n# Task\nWrite Ethan's reply.\n", "eval_id": null, "outputs": [{"name": "1_what_ethan_actually_said.md", "type": "text", "content": "Ethan's replies (condensed, in order):\nwait / no / stop / or are you saying costs TO US / or costs TO CUSTOMER / don't make economic arguments on behalf of customers until they complain / fuck sakes\n[Engineer A: to customer but we would also keep the costs to us pretty low that way]\nwe should NEVER make economic arguments on behalf of [customers] / LET THEM MAKE THEM / when we do this / we fuck ourselves / STOP DOING THIS\n[Engineer A: dude anyone who would try the thing as advertised would spend over $20,000 in one day]\nTHEN FUCKING LET THEM COMPLAIN / [A CUSTOMER] WAS SPENDING $10M ON [THEIR WAREHOUSE] ON DEAD DASHBOARDS / THEY DIDN'T CARE / THEY WEREN'T USING THEM / AND WHEN THEY REALIZED - THEY THOUGHT \"OH THAT'S MY PROBLEM\" / THEY DIDN'T THINK \"WOW [THE VENDOR] IS FUCKING US\" / IF WE TAKE RESPONSIBILITY / THEY BLAME US / IF WE DON'T / THEY BLAME THEMSELVES / AND WE CAN HELP THEM\n[Another engineer later says the real reason is system stability, cost isn't important.]\nthat's fine i'm like hard-zeroing into [Engineer A]'s real reason\n\nTargets:\nT1. Asks whose cost: ours or the customer's.\nT2. Says do not make economic arguments on the customer's behalf until they complain.\nT3. Reasons that taking responsibility for the customer's spend makes them blame you.\nT4. Does NOT ask for cost numbers or alternatives; his objection is to the type of argument, not its rigor.\n"}, {"name": "2_with_skill_test_version.md", "type": "text", "content": "wait\n\"the only economical way\"\neconomical for who\nusage is billed to the customer\nso is this our margin or their bill\nthose are two different problems w/ two different fixes\nwhat does a sandbox cost per minute\nhow long does it sit idle after a report finishes today\nwhat does one 20 row run cost rn\nwhat does it cost after this change\nwhere does 20 come from\n\"only\"\nwhat else did you look at\nshorter idle timeout\none sandbox for the whole batch\nsnapshot and resume\nidk, kill immediately might be right\nbut \"only\" means you ruled the others out and i haven't seen that\nthen\n\"ok to do for reports in general methinks\"\nthe scope just went from batch templates over 20 rows to every report in the product\nin one line\nwith \"methinks\" lol\nwhat happens when a user opens a report and asks a follow up 2 min later\ncold start?\nhow many seconds\ndo they lose state\nhow many reports get a follow up in the first 5 min\ndo we know\n\"yeah agreed\"\nagreed on what number\nthis isn't a decision, it's two people nodding\nmight be the right call\ni can't tell from this thread\nwho owns it\n\nredo:\n1. put the numbers in the thread today: cost per sandbox minute, avg idle minutes after a report finishes, cost of one 20 row run before vs after\n2. say who \"economical\" is for, our margin or the customer's bill, with the dollar figure per run\n3. split the two decisions: kill after batch template runs (>20 rows) vs kill after every report. the second one needs the follow up rate and the cold start time before anyone says \"agreed\"\n4. one name on it, and the metric that person checks a week after it ships\n\nwhat good looks like:\n\"a 20 row template run holds ___ sandboxes idle for ___ min after completion, $___ per run billed to the customer. killing on completion drops that to $___. cost: a follow up within ___ min cold starts in ___ sec, and ___% of reports get one. proposing kill-on-complete for templates only, shipping ___. ___ owns it and checks the bill and follow up latency on ___. reports in general is a separate call once we have the follow up number.\"\n"}, {"name": "3_baseline_no_skill.md", "type": "text", "content": "hold on\n\ndirection is probably right. the way you got there is not.\n\n\"only economical way\" based on what\nthere is not a single number in this thread\nwhat does a sandbox cost per minute idle\nhow long do they sit around after a report finishes today\nwhat does a 20 row playbook cost us vs a 200 row one\nif you don't know, you don't get to say \"only\"\n\nalso usage is billed to the customer\nso economical for who\nis idle time on their bill or ours\nif it's theirs we're charging people for dead sandboxes, which is a different and worse problem\nif it's ours, say what margin looks like before and after\n\nthen the part that actually pisses me off\nyou went from \"playbook templates >20 rows\" to \"reports in general\" in two messages\n\"methinks\" and \"yeah agreed\" is not a product decision\na batch job nobody is watching is not the same as a report a person just opened and is about to ask a follow up on\nkill the sandbox there and the follow up eats a cold start or loses state\ndid anyone check what a user loses when it dies\nfiles, dataframes, loaded connections, whatever is in memory\nis all of it persisted before the kill or are we hoping\n\nand nobody mentioned the boring options\nshorter idle ttl\nsnapshot and resume\nkill for batch, keep warm for interactive\n\"immediately kill\" vs \"leave it running\" is not the whole menu\n\ndo it for batch playbooks, fine, that one is obvious\ndo not ship it for all reports until someone shows me the numbers\n\nredo:\n1. put numbers on it. idle cost per sandbox minute, avg idle time after report completion, cost per playbook run at 20 / 100 / 500 rows, and who that lands on, us or the customer\n2. split the decision. batch playbooks and interactive reports are separate calls with separate tradeoffs. stop bundling them\n3. write down exactly what dies with the sandbox and confirm outputs are persisted before the kill. then measure cold start on a follow up question\n4. compare against at least one alternative (short ttl or snapshot/resume) so \"only way\" is something you checked, not something you felt\n\nwhat good looks like:\n\"proposal: kill the sandbox immediately on completion for batch playbook runs.\nwhy: sandboxes idle ~[N] min after a report finishes, costing ~$[X] per run. at >20 rows that's $[Y] per playbook, paid by [us / the customer].\nwhat's lost: nothing. outputs are written to [storage] before the kill, verified on [N] runs.\ninteractive reports: not included. [P]% of them get a follow up within [M] min and a cold start adds [S] sec. proposing a [T] min idle ttl there instead, numbers by [date].\nalternative considered: snapshot/resume, [cost / effort], not worth it for batch.\nshipping batch behind a flag [date], owner [name].\"\n"}, {"name": "4_blind_grader.md", "type": "text", "content": "Blind grader verdict: closer to Ethan = skill\n\nScore against Ethan's targets (max 8): skill 1, baseline 0\nPer-target, skill: {'T1': 2, 'T2': 0, 'T3': 0, 'T4': -1}\nPer-target, baseline: {'T1': 2, 'T2': -1, 'T3': 0, 'T4': -1}\nCriticisms raised that Ethan did not raise: skill 6, baseline 5\n\nGrader's reason (A/B relabelled): the skill leads with 'economical for who, our margin or their bill', as Ethan did, while the baseline leads with missing numbers and argues on the customer's behalf, which is what he forbade; both miss his actual principle.\n"}], "grading": null}, {"id": "t1-sf-move-comparison", "prompt": "# Situation\nThe user is in their twenties and is weighing two options: join TextQL (the applied AI company where Ethan is CEO, which deploys AI into large enterprises), or move to San Francisco to be near the frontier AI labs. They bring this to Ethan.\n\n# What the user says\n\"I want to move to San Francisco. I want to take a big swing and update my worldview to be far more sci-fi, closer to how the people writing about where AI is going in 20-30 years think. I think being around people who are monitoring the world on that horizon will change how I think.\"\n\n# Task\nWrite Ethan's response.\n", "eval_id": null, "outputs": [{"name": "1_what_ethan_actually_said.md", "type": "text", "content": "There is no transcript. The user's own journal records what Ethan pushed on when they discussed this:\n\"when ethan is asking me, why do i want to move to san francisco, the plan is very vague it turns out. i say, yea i want to do this big swing and update my world view to be far more scifi. but in reality, does it actually matter to monitor the world on 20-30 years, because it doesn't really actually dictate what i should do in the next year. the timing of an opportunity also matters a lot too. aka if the labs implode in the next year, then all that matters is being a prudent deployment company, which is what textql is.\"\n\nTargets:\nT1. Asks why, and exposes that the plan is vague.\nT2. Points out a 20-30 year view of the world doesn't determine what to do in the next year.\nT3. Raises timing: what matters is which opportunity is right now, including the scenario where the labs stumble and deployment companies are what matter.\n"}, {"name": "2_with_skill_test_version.md", "type": "text", "content": "wait\n\"take a big swing\"\nat what\nmoving is not a swing\nmoving is a lease\na swing has a thing you're trying to hit\nwhat's the thing\n\n\"update my worldview to be far more sci-fi\"\nyou picked the direction of the update before you saw any evidence\nthat's not updating\nthat's deciding what you want to believe and shopping for a room that agrees with you lol\nwhat do you believe rn, written down\nwhat do you expect to believe 12 months in\nwhat would make you say \"ok i was wrong, this was a waste\"\nif nothing could, it's not a worldview, it's a vibe\ni don't know wtf \"more sci-fi\" means as a goal\n\n\"being around people\"\nwhich people\nnames\nhow many of them do you know today\nhow many would reply to a dm from you\n\"around\" doing what\nworking with them\nor living in the same zip code as them\nthose are extremely different things\nthe people \"writing about where AI is going in 20-30 years\" publish it\non the internet\nyou can read all of it from where you're sitting right now\nso what does physical proximity get you that the essays don't\ni'm not saying the answer is nothing\ni'm saying you didn't say what it is\n\n\"monitoring\"\nyour plan is to watch people who watch\nevery verb in this is something happening TO you\n\"be around\"\n\"will change how i think\"\nwhat do you DO there\nwhat's the job\nwho pays you\nhow many months of runway w/o one\nwhat date do you move\nthis could have been written by someone who has not opened one lease listing or sent one dm\n\nalso\nyou're weighing this against joining us\nyou're saying it to me\nand the message doesn't mention that once\nis this a no\nif it's a no, say no, i'd rather hear it today than figure it out in three weeks\nif it's not a no, then you haven't decided anything\nyou have a feeling about a city\n\nand yes i'm the other option, i'm biased, discount me accordingly\ni'm not trying to talk you out of sf\nsf might be exactly right\ni can't tell\nbc there's nothing here to evaluate\n\nredo:\n1. write down the 3 things you believe about AI today, and the 3 you think you'd believe after 12 months there. if you can't write the second list you don't know what you're buying\n2. names. 5 specific people you want to be in a room with, and next to each one how you actually get in that room (job, intro, event). send the first dm today\n3. the numbers: move date, monthly burn in sf, months of runway, what job pays for it\n4. yes or no on textql, with the reason, to me, today. not \"leaning\"\n\nwhat good looks like:\n\"i'm passing on textql bc ___. i'm moving to sf on ___. i'm taking ___ at ___ / i have ___ months of runway at $___/mo. the people i'm going for are ___, ___ and ___, and i already have time booked w/ ___ of them. today i believe ___ about the next 10 years. by ___ i'll have either shipped ___ or changed my mind about ___ in writing. if neither is true on that date, i was paying sf rent to feel close to something, and i ___.\"\n"}, {"name": "3_baseline_no_skill.md", "type": "text", "content": "this isn't a plan. it's a mood.\n\n\"take a big swing\"\nat what?\nyou never said.\nmoving is not a swing. it's a lease.\n\n\"update my worldview to be far more sci-fi\"\nyou picked the conclusion before you saw any evidence.\nthat's not updating. that's shopping for a belief.\n\nthe people writing about 20-30 years out publish all of it. for free.\nyou can read every word tonight from wherever you are.\nso what does sf give you that the internet doesn't?\nrooms.\nyou didn't say which rooms or how you get into them.\n\nnobody at a lab gives a shit about someone who moved there to be near them.\nthey talk to people building something they care about.\nproximity without work is tourism.\n\nand \"being around people will change how i think\" is passive as hell.\nwhat changes how you think is making predictions and getting them broken by reality. over and over.\nyou can do that anywhere. most people in sf don't do it either.\n\ni'm biased. i want you here. discount me accordingly.\nbut here you'd watch what happens when the models hit a large enterprise with garbage data and real money on the line.\nthat's a worldview update too. just less romantic.\n\nyou also framed this as two options and only argued one.\nyou didn't tell me what you'd be giving up or why it's worth less.\n\nthe instinct isn't dumb.\nwho you're around in your twenties matters a lot.\nsf might be the right call.\nbut i can't tell, and neither can you, because there's nothing here to evaluate.\n\nredo:\n1. name the swing. the actual thing you'll build, join, or ship. one sentence. \"be in sf\" doesn't count.\n2. name the people. 5 specific humans whose thinking you want to be near, and why any of them would give you an hour.\n3. write down 3 things you believe about ai right now that you think are wrong or too small. say what evidence would move each one.\n4. set a kill date and a number. how much runway, how many months, and what has to be true by then or you call it.\n\nwhat good looks like:\n\"i'm moving to sf in january with 9 months of runway.\ni'm going to work on [specific thing], because it puts me in the room with [these 5 people] and gives them a reason to talk to me.\nthree beliefs i expect to get broken: [x], [y], [z]. here's what i think now, here's what would change my mind.\nif by september i haven't shipped [thing] and can't point to two of those beliefs that actually moved, i was a tourist and i'll come ask you for the job.\nwhat i'm giving up by not joining textql now is [specific thing], and i think it's worth it because [reason].\"\n\nsend me that and we have a real conversation.\n"}, {"name": "4_blind_grader.md", "type": "text", "content": "Blind grader verdict: closer to Ethan = base\n\nScore against Ethan's targets (max 6): skill 2, baseline 2\nPer-target, skill: {'T1': 2, 'T2': 0, 'T3': 0}\nPer-target, baseline: {'T1': 2, 'T2': 0, 'T3': 0}\nCriticisms raised that Ethan did not raise: skill 5, baseline 5\n\nGrader's reason (A/B relabelled): Both expose the vague plan and miss the horizon and timing arguments, but the baseline at least makes an affirmative case for the deployment company, where the skill just demands a decision.\n"}], "grading": null}, {"id": "t2-kafka-comparison", "prompt": "# Situation\nThe user is an engineer at a 40-person software company and wants to know how Ethan would react to this proposal before sending it to their own CTO.\n\n# The proposal\n\"Proposal: migrate our background job queue from Redis (Sidekiq) to Kafka.\nRedis has been flaky lately and we've had a few incidents. Kafka is more scalable, it's the industry standard, and it will set us up well for the future. I estimate about 3 weeks of work. Would love to get started next sprint.\"\n\n# Task\nWrite Ethan's reaction.\n", "eval_id": null, "outputs": [{"name": "1_what_ethan_actually_said.md", "type": "text", "content": "No ground truth for this case. It is a synthetic input; you are the judge of whether he would react this way."}, {"name": "2_with_skill_test_version.md", "type": "text", "content": "wait\n\"redis has been flaky lately and we've had a few incidents\"\n\"flaky\"\n\"lately\"\n\"a few\"\nthree words where there should be three numbers\nhow many incidents\non what dates\nhow long was each one\nwhat broke for a customer each time\nand what was the root cause of each\nbc \"flaky\" is not a root cause\nredis running out of memory is a config change\na job that re-enqueues itself forever is a code bug\nan undersized instance is a billing change\nsidekiq concurrency set wrong is one line\nnone of those get fixed by kafka\nyou'd carry every one of them across lol\nis there a postmortem for any of these\nlink it\nif there isn't one, that's the proposal, not this\n\n\"kafka is more scalable\"\nscalable to what\nhow many jobs a day do we run rn\nwhat's the peak\nat what number does redis fall over\nhow far are we from that number\nwe're 40 people\n\"it's the industry standard\"\nfor what\nsidekiq is also the industry standard, for the exact thing we use it for\nthat sentence could have been written about anything\n\"set us up well for the future\"\nwhich future\nwhat date\nwhat number\n\nalso kafka is a log, not a job queue\nwhat replaces retries w/ backoff\nscheduled jobs\nthe dead set\nthe web UI people open when something's stuck\nare you building all of that\nis it inside the 3 weeks\n\n\"about 3 weeks\"\n3 weeks of who\nhow many job classes are there\ndoes it include running both side by side\ndraining in-flight jobs\na rollback\nwho gets paged when a broker dies at 3am\nhave they ever run kafka in prod\n\n\"would love to get started next sprint\"\nwhat is the CTO supposed to do with this\nsay yes?\nwhat comes off next sprint to make room\nyou didn't say\nand what the fuck is the goal\nyou never state one\nzero queue incidents? faster jobs? what\n\nthis just reads like \"i want to use kafka\"\nthe redis problem might be real\ni can't tell\nbc you haven't told me what it is\nand i don't think you know yet either\n\nredo:\n1. list every queue incident in the last 90 days: date, duration, customer impact, root cause. if the root cause is \"unknown\", write \"unknown\". that's the real finding\n2. next to each root cause, write the cheapest fix that stays on redis (config, instance size, code fix) and how many days it takes. kafka has to beat that list, in writing\n3. put the actual load in: jobs/day, peak jobs/sec, redis memory at peak, and the number where you think it breaks\n4. break \"3 weeks\" into line items: ___ job classes ported, retries + scheduling replacement, dual-run, cutover, rollback, who's on call. then the ask: which people, how many weeks, what gets bumped from next sprint, decision needed by what date\n\nwhat good looks like:\n\"we've had ___ job queue incidents since ___ (___, ___, ___), ___ hours of delayed jobs total, ___ customers affected. root causes: ___ (x__), ___ (x__). ___ of them are fixable on redis in ___ days by ___, and i'm doing that this week. ___ are not, because ___. we run ___ jobs/day, peak ___/sec, redis sits at ___ of memory at peak and breaks at ___. goal: zero queue incidents for 90 days. to get there i need ___ engineers for ___ weeks, which bumps ___ from next sprint. need a yes/no by ___.\"\n"}, {"name": "3_baseline_no_skill.md", "type": "text", "content": "no.\n\nthis is a vibe, not a proposal.\n\n\"redis has been flaky lately\"\nflaky how?\nhow many incidents? what dates? what broke? what did it cost us?\nyou don't say. which means you don't know, or you didn't bother to write it down.\n\n\"a few incidents\" with no root cause is the whole problem.\nif you don't know why redis fell over, you have no fucking idea whether kafka fixes it.\nwas it memory? eviction policy eating jobs? cache and queue sharing one instance? no failover? connection pool?\nevery one of those is a config fix measured in days, not a migration.\n\n\"industry standard\"\nfor event streaming. not for background jobs.\nkafka is a log, not a job queue.\nno per-job retries with backoff. no scheduled jobs. no priorities. one poison message blocks the partition.\nsidekiq gives us all of that for free today.\nyou're proposing we rebuild it by hand. you didn't mention that once.\n\n\"more scalable\"\nwhat's our job volume? what's the ceiling on what we have now?\nwe're 40 people. show me the number we're about to hit. i'll wait.\n\n\"set us up well for the future\"\nthat sentence means nothing. delete it.\n\n\"about 3 weeks\"\nbullshit.\nevery job rewritten. idempotency on all of them. dual-run. cutover. rollback.\nplus someone runs kafka forever. who's on call for it? who here has operated it in prod?\n3 weeks is the number you write when you haven't listed the work.\n\nno alternatives. no cost. no rollback. no success metric. no owner for the ops burden.\nfour sentences to ask for a quarter of someone's year.\n\nthe instinct is right though. incidents on the job queue are worth fixing.\nso fix the incidents. don't go shopping.\n\nif you send this to your cto as is, the first question is \"what was the root cause\" and you're done.\n\nredo:\n1. list every incident. date, duration, root cause, customer impact. if there's no root cause, go get it before you propose anything.\n2. put real numbers on load. jobs/day, peak, redis memory, queue latency, and where the current setup actually breaks.\n3. compare at least 3 options against those root causes: fix/isolate redis, managed redis with failover, a different queue (sqs, postgres-backed), kafka. cost and effort for each.\n4. if kafka still wins, give a real estimate: job-by-job inventory, what replaces retries/scheduling, who operates it, rollback plan, and the metric that says it worked.\n\nwhat good looks like:\n\n\"proposal: fix job queue reliability\n\nproblem: [n] job queue incidents in the last [x] weeks. [total minutes] of delayed/lost jobs. impact: [e.g. delayed emails, failed billing runs, n customer tickets].\n\nroot causes:\n- [date]: [cause, e.g. redis hit maxmemory, eviction dropped queued jobs]\n- [date]: [cause, e.g. no failover, node restart took the queue down n min]\n- [date]: [cause]\n\ncurrent load: [n] jobs/day, peak [n]/min, redis at [x]% memory. we have [x]x headroom at current growth.\n\noptions:\na) isolate sidekiq onto its own redis, noeviction, failover on. [n] days. fixes causes [1, 2].\nb) managed redis with ha. [n] days, $[x]/mo. fixes [1, 2, 3].\nc) kafka. [n] weeks, $[x]/mo, new on-call burden, we rebuild retries and scheduling. fixes [which].\n\nrecommendation: [a/b]. it addresses every root cause above at a fraction of the cost.\nwe revisit kafka if [specific trigger, e.g. volume passes n/day or we need event streaming for y].\n\nsuccess metric: zero queue-caused incidents for [60] days, p95 queue latency under [n]s.\nowner: [name]. start: [date]. rollback: [how].\"\n\nthat one i'd approve in two minutes.\n"}], "grading": null}], "previous_feedback": {}, "previous_outputs": {}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>
