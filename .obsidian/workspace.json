@@ -176,8 +176,33 @@
               "icon": "lucide-file",
               "title": "Current Quarter"
             }
+          },
+          {
+            "id": "d42d6a2f714c3e3a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "journals/2026-11-30.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "2026-11-30"
+            }
           }
-        ]
+        ],
+        "currentTab": 7
       }
     ],
     "direction": "vertical"
@@ -211,7 +236,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "endex",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -237,7 +262,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "1426a8c7ebb2552f",
@@ -253,13 +279,13 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "reflections/Personal Journal.md",
+                "file": "journals/2026-11-30.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
                 "showSearch": false,
                 "searchQuery": "",
-                "backlinkCollapsed": false,
+                "backlinkCollapsed": true,
                 "unlinkedCollapsed": false
               },
               "icon": "links-coming-in",
@@ -356,8 +382,21 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "ab72ceac3406397c",
+  "active": "d42d6a2f714c3e3a",
   "lastOpenFiles": [
+    "journals/Pasted image 20261130123932.png",
+    "journals/Pasted image 20261130123725.png",
+    "journals/Pasted image 20261130123525.png",
+    "journals/Pasted image 20261130121815.png",
+    "journals/Pasted image 20261130120402.png",
+    "journals/Pasted image 20261130120130.png",
+    "journals/Pasted image 20261130115952.png",
+    "journals/Pasted image 20261130115939.png",
+    "journals/Pasted image 20261130115919.png",
+    "journals/Pasted image 20261130115734.png",
+    "journals/Pasted image 20261130115725.png",
+    "reflections/Personal Journal.md",
+    "journals/2026-11-30.md",
     "journals/2026-11-28.md",
     "reading/Superforecasting.md",
     "journals/2026-11-29.md",
@@ -365,7 +404,6 @@
     "journals/Current Quarter.md",
     "practical/TODO.md",
     "reflections/Reflections At The Beginning Of April 2026.md",
-    "reflections/Personal Journal.md",
     "projects/Lessons from Endex and subsequent events.md",
     "journals/2026-11-13.md",
     "journals/2026-11-15.md",
@@ -382,21 +420,9 @@
     "journals/2026_09_24.md",
     "Untitled 3.md",
     "Plan.md",
-    "Claude outputs/zion-psychoanalysis-handoff.md",
     "Claude outputs",
-    "journals/2021_11_23.md",
-    "journals/Pasted image 20261123125618.png",
-    "Pasted image 20261117030841.png",
-    "Pasted image 20261117030657.png",
     "Untitled.base",
     "logseq/config.edn",
-    "Pasted image 20260825190609.png",
-    "Pasted image 20260823173659.png",
-    "Pasted image 20220422211339.png",
-    "essays/Pasted image 20260705232215.png",
-    "essays/Pasted image 20260705231812.png",
-    "essays/Pasted image 20260705231636.png",
-    "journals/Pasted image 20260705231359.png",
     "Otto-Sr/Network",
     "Otto-Sr",
     "_duplicates",
