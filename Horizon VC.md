@@ -1,0 +1,8 @@
+- story i'm telling about myself
+- why vc
+	- i really enkoy getting to watcih people though different situtions and see whether my initial reads of their personality was correct. 
+	- my second favourite thing is that i love ideas, and specifcially i'm pretty high in verbal intelligence, i'm alright as a reader, so the meeting format is excelllent for me
+	- lastly i think being an active investor would push me to scal eup what i already do: msocly maxing friends with people that happen to be very sensitive people, highly creative, that startups seem to want to hire. 
+	- so its ilxe, yes i could be a founder again, but i frankly havent found an idea that excites me enough to be willling to be lso on edge and anal on everyone around me. i could be an employee, but i frankly find it hard to muster that energy towards someone else's vision. 
+- what investments would i pitch
+	- datacurve and
