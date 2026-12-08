@@ -1,0 +1,4 @@
+- Google drive + proton for samples
+- CRM for proton
+- repo has access to google drive and proton. drive can login through codex/claude, proton is more annoying
+- humanlaya full catalog is in drive

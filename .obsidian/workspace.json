@@ -135,7 +135,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journals/2026-12-05.md",
+                "file": "journals/2026-12-07.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -150,11 +150,59 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-12-05"
+              "title": "2026-12-07"
+            }
+          },
+          {
+            "id": "07e101b65082cac2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Loop.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "Loop"
+            }
+          },
+          {
+            "id": "495b27b1230e3558",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "reflections/Personal Journal.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "Personal Journal"
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 7
       }
     ],
     "direction": "vertical"
@@ -188,7 +236,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "tag:#JoeHudson_",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -331,15 +379,21 @@
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
       "obsidian42-text-transporter:Text Transporter": false,
-      "obsidian-git:Open Git source control": false
+      "obsidian-git:Open Git source control": false,
+      "periodic-notes:Open this week": false
     }
   },
-  "active": "ae711ceb075706ca",
+  "active": "495b27b1230e3558",
   "lastOpenFiles": [
+    "Loop.md",
+    "TextQL.md",
+    "Untitled 6.md",
+    "reflections/Personal Journal.md",
+    "journals/2026-12-07.md",
+    "journals/2026-12-05.md",
     "journals/2026-12-06.md",
     "journals/2026-12-04.md",
     "journals/2026-12-03.md",
-    "journals/2026-12-05.md",
     "journals/2026-12-02.md",
     "journals/2026-12-01.md",
     "journals/7876799C-BBD1-4671-89A2-F1503326C65E_1_201_a.jpeg",
@@ -360,7 +414,6 @@
     "journals/Pasted image 20261130121815.png",
     "journals/Pasted image 20261130120402.png",
     "journals/Pasted image 20261130120130.png",
-    "reflections/Personal Journal.md",
     "journals/2026-11-28.md",
     "reading/Superforecasting.md",
     "journals/2026-11-29.md",
@@ -369,10 +422,6 @@
     "practical/TODO.md",
     "reflections/Reflections At The Beginning Of April 2026.md",
     "projects/Lessons from Endex and subsequent events.md",
-    "journals/2026-11-15.md",
-    "journals/2026-11-16.md",
-    "journals/2026-11-19.md",
-    "journals/2026-11-21.md",
     "Claude outputs",
     "Untitled.base",
     "logseq/config.edn",

@@ -1,3 +1,4 @@
+
 - Why TQL?
 	- "Ontology and our FTE's" Chevron call
 	- "We don't have better DB Like people then like Firebolt to like ClickHouse or like pullers or anything like that. Like our thing is like very much the ability to execute that across databases when we don't own the compute and we don't own the storage and we don't own like the cloud itself. Which is, as you can imagine, like very rough to benchmark since every customer that we end up working with has a different permutation of like, you know, Snowflake, Databricks, and which one has the bigger dataset and which one wants to load data from like stuff."
