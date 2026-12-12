@@ -1,4 +1,23 @@
-- Google drive + proton for samples
-- CRM for proton
-- repo has access to google drive and proton. drive can login through codex/claude, proton is more annoying
-- humanlaya full catalog is in drive
+- Todos
+	- Arda Industries
+	- Saphira AI
+	- Dulo
+	- BeyondMath
+	- Dirac
+	- Vinci (getvinci.ai)
+	- Foundation EGI
+	- Emmi AI
+	- Dalus
+	- World Labs
+	- General intelligence
+	- AMI Labs
+	- Runway
+	- Odyssey
+	- robotics companies that are for later
+		- skild ai
+		- physical intelligence
+		- enact intelligence
+		- genesis ai
+		- Enact Intelligence
+		- AMI Labs (Yann LeCun)
+	- Genesis AI
