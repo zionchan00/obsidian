@@ -34,12 +34,12 @@
             }
           },
           {
-            "id": "95d4f789be6ed5c8",
+            "id": "df769374d2cb96f1",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "reading/Superforecasting.md",
+                "file": "journals/2026-12-14.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -54,155 +54,11 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "Superforecasting"
-            }
-          },
-          {
-            "id": "5c67c6340390cf7c",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "journals/2026-11-29.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "2026-11-29"
-            }
-          },
-          {
-            "id": "2ccc97556fb29b3c",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "journals/Current Quarter.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "Current Quarter"
-            }
-          },
-          {
-            "id": "d47bfd9809d96d24",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "journals/2026-12-06.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "2026-12-06"
-            }
-          },
-          {
-            "id": "ae711ceb075706ca",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "journals/2026-12-07.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "2026-12-07"
-            }
-          },
-          {
-            "id": "07e101b65082cac2",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Loop.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "Loop"
-            }
-          },
-          {
-            "id": "d75bb060bd03ebad",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "journals/2026-12-11.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": true,
-                "backlinkOpts": {
-                  "collapseAll": false,
-                  "extraContext": false,
-                  "sortOrder": "alphabetical",
-                  "showSearch": false,
-                  "searchQuery": "",
-                  "backlinkCollapsed": false,
-                  "unlinkedCollapsed": true
-                }
-              },
-              "icon": "lucide-file",
-              "title": "2026-12-11"
+              "title": "2026-12-14"
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -257,8 +113,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -360,6 +215,16 @@
               "icon": "lucide-file-signature",
               "title": "Footnotes"
             }
+          },
+          {
+            "id": "685fddb1d5f61e5c",
+            "type": "leaf",
+            "state": {
+              "type": "calendar",
+              "state": {},
+              "icon": "calendar-with-checkmark",
+              "title": "Calendar"
+            }
           }
         ]
       }
@@ -383,17 +248,24 @@
       "periodic-notes:Open this week": false
     }
   },
-  "active": "07e101b65082cac2",
+  "active": "df769374d2cb96f1",
   "lastOpenFiles": [
+    "reflections/Personal Journal.md",
+    "journals/2026-12-14.md",
+    "journals/2026-11-29.md",
+    "reading/Superforecasting.md",
+    "journals/Current Quarter.md",
+    "journals/2026-12-06.md",
+    "journals/2026_12_13.md",
+    "journals/2021_11_10.md",
+    "journals/2026_12_12.md",
     "journals/2026-12-11.md",
+    "journals/2026-12-07.md",
     "Loop.md",
     "journals/2026-12-10.md",
-    "reflections/Personal Journal.md",
     "TextQL.md",
     "Untitled 6.md",
-    "journals/2026-12-07.md",
     "journals/2026-12-05.md",
-    "journals/2026-12-06.md",
     "journals/2026-12-04.md",
     "journals/2026-12-03.md",
     "journals/2026-12-02.md",
@@ -408,7 +280,6 @@
     "Untitled 5.md",
     "Untitled 4.md",
     "journals/2026-11-13.md",
-    "Claude outputs/ethan-mode-SKILL.md",
     "Claude outputs/ethan-mode-holdout-review.html",
     "journals/Pasted image 20261130123932.png",
     "journals/Pasted image 20261130123725.png",
@@ -416,12 +287,6 @@
     "journals/Pasted image 20261130121815.png",
     "journals/Pasted image 20261130120402.png",
     "journals/Pasted image 20261130120130.png",
-    "journals/2026-11-28.md",
-    "reading/Superforecasting.md",
-    "journals/2026-11-29.md",
-    "Fable Analysis Of My Journal.md",
-    "journals/Current Quarter.md",
-    "practical/TODO.md",
     "Claude outputs",
     "Untitled.base",
     "logseq/config.edn",
