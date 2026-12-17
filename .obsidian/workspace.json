@@ -39,7 +39,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journals/2026-12-15.md",
+                "file": "journals/2026-12-16.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": true,
@@ -54,7 +54,7 @@
                 }
               },
               "icon": "lucide-file",
-              "title": "2026-12-15"
+              "title": "2026-12-16"
             }
           }
         ],
@@ -250,8 +250,9 @@
   },
   "active": "df769374d2cb96f1",
   "lastOpenFiles": [
-    "journals/2026-12-14.md",
     "journals/2026-12-15.md",
+    "journals/2026-12-16.md",
+    "journals/2026-12-14.md",
     "reflections/Personal Journal.md",
     "journals/2026-11-29.md",
     "reading/Superforecasting.md",
@@ -279,7 +280,6 @@
     "Ethan-mode.md",
     "Horizon VC.md",
     "Untitled 5.md",
-    "Untitled 4.md",
     "Claude outputs/ethan-mode-holdout-review.html",
     "journals/Pasted image 20261130123932.png",
     "journals/Pasted image 20261130123725.png",
