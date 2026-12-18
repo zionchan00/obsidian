@@ -1,4 +1,60 @@
 #business
+### so what makes a company valuable?
+
+_how much would you value snowflake at if all of snowflakes traction (brand & revenue & customers) disappeared tomorrow? ignore the market cap & just answer in percentage mark down_
+
+the value of a company is distributed across 3 parts:
+
+- **leadership & people** | the brains, the strategy, the dna
+    
+    - consider what if the company got acquired tmr by KKR, brought in generic leadership, etc
+        
+    - how much of the company’s value is tied up in their ability to be a “[live-player](https://medium.com/@samo.burja/live-versus-dead-players-2b24f6e9eae2)”
+        
+        - companies w/ very high index on this are palantir, ramp, scale
+            
+- **brand & traction** | current market momentum, brand, customers
+    
+    - consider what would happen if the customer lost all of its contracts & brand tomorrow?
+        
+    - how much of the company’s value is tied up in their snowballing “you buy this bc that’s what companies at your stage do“
+        
+        - companies w/ very high index on this are snowflake, confluent… really most hot software incumbents
+            
+- **product & technology**
+    
+    - consider what would happen if someone did a full wipe of a company’s codebase + physical assets
+        
+    - how much of a company’s success is tied up w/ their physical or digital goods they own
+        
+        - companies w/ very high index on this are companies w/ very large projects that are complex to stand u, like SAP, Cerner, or TSMC
+            
+
+if you replaced snowflake’s leadership w/ KKR clones - i honestly wouldn’t expect to mark it down by more than 20%. i don’t think a ton of snowflake’s future success is tied up in their ability to make strategic decisions - they’re a massive market incumbent with good-enough technology and very strong unit economics that carry itself forward
+
+if you deleted all of snowflake’s software tomorrow - i’d barely mark down snowflake’s valuation at all (provided it got a few weeks of grace period to build back up on existing contracts). the reality is - snowflake isn’t very hard to build. firebolt, clickhouse, oracle heatwave are all architecturally identical products on speed & performance - building it from scratch again might actually be a good exercise to clear out a bunch of existing bugs. w/ snowflake’s people + reputation, i think snowflake would be back to where it is inside if 6 months.
+
+if you removed snowflake’s momentum, but retained the leadership & software, i think it’d be over. i’d mark down snowflake by 80%. snowflake is a classic “buy it because it’s the incumbent” solution - where most data engineers i’ve met can’t even articulate why it’s better than redshift or clickhouse. it’s just become “the thing you buy” because [it’s what companies do.](https://motherduck.com/blog/big-data-is-dead/)
+
+---
+
+this might contrast to a company like scale - where the entire company seems to pivot around alexandr wang and the humans at scale.
+
+every individual i’ve met there is a monster and seems to be ready to grind 80 hours out on a whim on a totally new contract w/ a new use case. from a distance - it looks like their contracts haven’t historically been designed to be recurring (data labeling needs vary by year) and their account managers need to find new dynamic uses cases to drive them up each renewal cycle.
+
+their software is often also built out very quickly for specific use cases that pop up.
+
+all of this creates a company where low retention high net-new-revenue contracts + short software lifecycles mean that the people at scale make up the bulk of their valuation.
+
+---
+
+certain companies can of course index more heavily on two - and have one that’s obviously unimportant.
+
+the most obvious case is TSMC or NVIDIA - if they lost all of their reputation, brand and customers, their value probably wouldn’t move at all. the combination of their people and technology would immediately carry their reputation back to where it is.
+
+in other words, reputation is highly liquid in the space of semiconductors and GPUs - the benchmarks are clear and undeniable.
+
+which raises an interesting question - why is reputation in databases not nearly as liquid, w/ CIOs willing to invest in snowflake when they only have 100gbs of data, despite databases having clear quantifiable benchmarks
 
 The way I think about business is that it's an adventure to slowly climb towards greater and greater pools of profit. This means as a founding team, it's up to us to proactively map out the pools of profit within an industry ahead of time, then figure out how to get there. 
 
