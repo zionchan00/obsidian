@@ -154,7 +154,7 @@
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -345,11 +345,11 @@
       "periodic-notes:Open this week": false
     }
   },
-  "active": "547e70456ebf9528",
+  "active": "bee830d64a82dd6d",
   "lastOpenFiles": [
+    "journals/2026-12-15.md",
     "essays/Business Depth.md",
     "journals/2026-12-17.md",
-    "journals/2026-12-15.md",
     "Loop.md",
     "journals/2026-12-16.md",
     "Untitled 7.md",
