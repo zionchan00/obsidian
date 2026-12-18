@@ -80,9 +80,33 @@
               "icon": "lucide-file",
               "title": "2026-12-15"
             }
+          },
+          {
+            "id": "bee830d64a82dd6d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "journals/2026-12-17.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": true,
+                "backlinkOpts": {
+                  "collapseAll": false,
+                  "extraContext": false,
+                  "sortOrder": "alphabetical",
+                  "showSearch": false,
+                  "searchQuery": "",
+                  "backlinkCollapsed": false,
+                  "unlinkedCollapsed": true
+                }
+              },
+              "icon": "lucide-file",
+              "title": "2026-12-17"
+            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -116,7 +140,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "12-15",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -273,12 +297,13 @@
       "periodic-notes:Open this week": false
     }
   },
-  "active": "ac370f1cdd37035f",
+  "active": "bee830d64a82dd6d",
   "lastOpenFiles": [
+    "journals/2026-12-15.md",
+    "journals/2026-12-17.md",
     "Loop.md",
     "journals/2026-12-16.md",
     "Untitled 7.md",
-    "journals/2026-12-15.md",
     "journals/2026-12-14.md",
     "reflections/Personal Journal.md",
     "journals/2026-11-29.md",
@@ -304,7 +329,6 @@
     "journals/DB8FD8C0-37D5-4D2B-B093-10071D86C4EC.png",
     "journals/2026-11-30.md",
     "Ethan-mode.md",
-    "Horizon VC.md",
     "Claude outputs/ethan-mode-holdout-review.html",
     "journals/Pasted image 20261130123932.png",
     "journals/Pasted image 20261130123725.png",
